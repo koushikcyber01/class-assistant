@@ -5,9 +5,9 @@ Study AI turns a recorded class into organized study material. Record a lecture 
 **Built with:** Python, FastAPI, Whisper speech-to-text, a large language model API, and a lightweight JavaScript frontend served by the same server.
 ## Screenshot
 <img width="1912" height="980" alt="Screenshot 2026-12-03 201212" src="https://github.com/user-attachments/assets/425dbced-8514-41b7-acca-8b2f025e66cf" />
-<img width="1917" height="938" alt="Screenshot 2026-12-03 201237" src="https://github.com/user-attachments/assets/0fd07fea-1177-404c-b993-d51429c37e4d" />
-<img width="1916" height="946" alt="Screenshot 2026-12-03 201329" src="https://github.com/user-attachments/assets/f28ef96a-8f51-4b48-8c32-9cafa6a73652" />
-<img width="1917" height="1027" alt="Screenshot 2026-12-03 201356" src="https://github.com/user-attachments/assets/b312c14b-f2b2-42e0-bc91-230cfdba7023" />
+<img width="1917" height="938" alt="Screenshot 2026-12-03 201237" src="https://github.com/user-attachments/assets/fa952897-c0bb-4f74-a7c7-b44bb30159de" />
+<img width="1916" height="946" alt="Screenshot 2026-12-03 201329" src="https://github.com/user-attachments/assets/f69f3887-a3ff-4f17-bab1-9ddc23edc5cc" />
+<img width="1917" height="1027" alt="Screenshot 2026-12-03 201356" src="https://github.com/user-attachments/assets/836da658-d6ee-48fa-ac8d-e3352b346e65" />
 
 
 ## Features
