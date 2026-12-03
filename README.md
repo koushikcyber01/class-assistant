@@ -1,28 +1,50 @@
-# Study AI - Class Assistant (full app)
+# Study AI: Class Assistant
 
-## Easiest way to run it
-1. Unzip the folder.
-2. **Windows:** double-click `start.bat`. **Mac/Linux:** open a terminal in this folder and run `./start.sh`.
-3. When it asks, paste your Groq API key (free at https://console.groq.com/keys) and press Enter.
-4. Your browser opens the app. Keep the black window open while you use it.
+Study AI turns a recorded class into organized study material. Record a lecture in your browser and the app transcribes it, writes a summary with key points, extracts assignments and deadlines (with calendar export), and lets you ask questions about the lecture and your uploaded notes. It can also compare the lecture's main topics against online sources.
 
-The first start takes a few minutes (it installs what the app needs). After that it starts in seconds.
-Your key is saved only in `backend/.env`. **Delete that file before you zip or submit the project.**
+**Built with:** Python, FastAPI, Whisper speech-to-text, a large language model API, and a lightweight JavaScript frontend served by the same server.
 
----
+## Features
 
-One server runs everything: the AI backend and the web app.
+- **Record or upload a class** and get an automatic transcript with timestamps
+- **AI summary** with a generated title, key points, and main topics
+- **Deadline detection** with calendar export (`.ics` file and Google Calendar links)
+- **Ask questions** about a lecture and your own notes, with timestamped sources
+- **Notes upload** (PDF, DOCX, TXT) to improve answers
+- **Compare with online sources** using Wikipedia: matches, differences, and topics not covered
+- **Task list** for to-dos that don't need a recording
+- **Offline sync** endpoint for sending transcripts recorded without a connection
+
+## Project structure
 
 ```
 class-assistant/
-├── backend/    FastAPI + AI (transcribe, summarize, tasks, Q&A, online comparison, offline sync)
-└── frontend/   The web app (served automatically by the backend)
+├── backend/    FastAPI server: transcription, summaries, tasks, Q&A, comparison, sync
+├── frontend/   Web app, served automatically by the backend
+├── start.bat   One-click launcher for Windows
+└── start.sh    One-click launcher for Mac / Linux
 ```
 
-## Run it (5 minutes)
+## Getting started
 
-1. Get a free key: https://console.groq.com/keys
-2. Open a terminal in `backend/`:
+### Requirements
+
+- Python 3.9 or newer ([download](https://www.python.org/downloads/); on Windows, tick **Add Python to PATH**)
+- A free Groq API key from [console.groq.com/keys](https://console.groq.com/keys)
+
+### Option 1: Quick start
+
+1. Download or clone this repository.
+2. **Windows:** double-click `start.bat`.
+   **Mac / Linux:** open a terminal in the project folder and run `./start.sh`.
+3. When asked, paste your Groq API key and press Enter.
+4. Your browser opens the app. Keep the terminal window open while you use it.
+
+The first start takes a few minutes while dependencies install. After that it starts in seconds. Your key is saved only in `backend/.env`, which is excluded from Git.
+
+### Option 2: Manual setup
+
+From the `backend/` folder:
 
 **Windows**
 ```
@@ -31,56 +53,82 @@ venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 ```
+
 **Mac / Linux**
 ```
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
-3. Open `.env` and paste your key after `GROQ_API_KEY=`
-4. Start it:
+
+Open `.env`, paste your key after `GROQ_API_KEY=`, then start the server:
+
 ```
 uvicorn main:app --reload --port 8000
 ```
-5. Open **http://localhost:8000** (use `localhost`: browsers only allow the microphone on localhost or https).
 
-API docs for testing: http://localhost:8000/docs
+Open **http://localhost:8000**. Use `localhost`, because browsers only allow microphone access on localhost or HTTPS.
 
-## Login and tasks
-- Log in with a name and email. They are remembered in this browser and shown in the sidebar. There is no password.
-- **Summary** tab: ask questions in the bottom box and the answer appears on the same page. Add or remove your own tasks there.
-- **My tasks** (sidebar): tasks that need no recording.
-- Everyone using the same server sees the same classes.
+Interactive API docs are available at **http://localhost:8000/docs**.
 
-## Demo flow for the judges
-1. Click **Record class**, speak for 1-2 minutes (say a topic, an assignment and a date like "submit it by December 10th"), click **Stop**.
-2. Wait ~10-30 s: the class appears with an AI title, **Summary**, key points and **deadlines** (Add to calendar / download .ics).
-3. **Transcript** tab: timestamps.
-4. **Ask** tab: "What did the teacher say about <topic>?" - answer with timestamp sources.
-5. **Notes** tab: upload a PDF/DOCX/TXT of your notes; Ask now uses them too.
-6. **Compare** tab: click *Compare with online sources* - the main topics are checked against Wikipedia with matches / differences / not covered + source links.
+## How to use it
 
-**Backup if the microphone fails:** send a transcript instead - open http://localhost:8000/docs, `POST /recordings/text`, paste the text from `backend/sample_lecture.txt`, then refresh the page.
+1. **Log in** with a name and email. They are remembered in your browser. There is no password.
+2. Click **Record class**, speak, then click **Stop**.
+3. After about 10 to 30 seconds, the class appears with a title, summary, key points, and deadlines.
+4. Use the tabs:
+   - **Summary**: overview, tasks, and a question box
+   - **Transcript**: full text with timestamps
+   - **Ask**: questions answered with timestamp sources
+   - **Notes**: upload PDF, DOCX, or TXT notes for better answers
+   - **Compare**: check the lecture's topics against Wikipedia
+5. **My tasks** in the sidebar holds tasks that aren't tied to a recording.
 
-## What each part does
-| Feature | Where |
+**If the microphone doesn't work:** open `http://localhost:8000/docs`, use `POST /recordings/text`, and paste the text from `backend/sample_lecture.txt`.
+
+## Where each feature lives
+
+| Feature | Location |
 |---|---|
-| Speech-to-text (Whisper) | `backend/ai.py` `transcribe_audio` |
-| Summary, key points, topics, tasks + deadlines | `backend/ai.py` `analyze` |
-| Ask questions (lecture + your notes) | `backend/ai.py` `answer_question` |
-| Compare with online sources | `backend/ai.py` `compare_topics` -> **Compare** tab |
-| Calendar (.ics + Google Calendar links) | `backend/main.py` + `frontend/app.js` |
-| Offline sync endpoint | `POST /sync` (for the offline teammate) |
+| Speech-to-text (Whisper) | `backend/ai.py` → `transcribe_audio` |
+| Summary, key points, topics, deadlines | `backend/ai.py` → `analyze` |
+| Question answering (lecture + notes) | `backend/ai.py` → `answer_question` |
+| Compare with online sources | `backend/ai.py` → `compare_topics` |
+| Calendar export | `backend/main.py` and `frontend/app.js` |
+| Offline sync | `POST /sync` in `backend/main.py` |
 
-## For the offline teammate
-When the connection returns, send finished on-device transcripts:
-`POST /sync` with `{"items":[{"client_id":"<unique id>","title":"","transcript":"...","recorded_at":"2026-12-01T10:00:00"}]}`.
-It is safe to retry: the same `client_id` is never processed twice. Leave `title` empty and the AI names the class.
-If you queue raw audio instead: `POST /recordings` with form fields `audio` and `client_id`.
+## Offline sync API
 
-## Known limits (be honest in the pitch)
+When a connection is available again, send finished on-device transcripts:
+
+```
+POST /sync
+{"items": [{"client_id": "<unique id>", "title": "", "transcript": "...", "recorded_at": "2026-12-01T10:00:00"}]}
+```
+
+Retrying is safe: the same `client_id` is never processed twice. Leave `title` empty and the AI will name the class. To queue raw audio instead, use `POST /recordings` with the form fields `audio` and `client_id`.
+
+## Configuration
+
+Copy `backend/.env.example` to `backend/.env`. Optional settings include using OpenAI instead of Groq, choosing different models, or running Whisper locally. See the comments in `.env.example`.
+
+## Known limitations
+
 - Speakers are labelled "Speaker" (no speaker separation yet).
-- Recordings must stay under 24 MB (about 1.5 hours at the app's recording quality).
-- Scanned (image-only) PDFs can't be read as notes.
-- Login has no password and does not protect data: run it locally. Keep your API key in `.env`, never commit it.
-- Comparison uses Wikipedia, so very specific or local topics may show "no online source found".
+- Recordings must be under 24 MB (about 1.5 hours at the app's recording quality).
+- Scanned (image-only) PDFs cannot be read as notes.
+- Online comparison uses Wikipedia, so very specific or local topics may return "no online source found".
+- Login has no password and does not protect data, so run the app locally only.
+
+## Security
+
+Never commit your API key. Keep it in `backend/.env`, which is listed in `.gitignore`. If a key is ever exposed, delete it at the provider's dashboard and create a new one.
+
+## Authors
+
+- Koushik ([@koushikcyber01](https://github.com/koushikcyber01))
+- *Add your friend's name and GitHub link here*
+
+## License
+
+Released under the [MIT License](LICENSE).
