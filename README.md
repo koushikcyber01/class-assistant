@@ -3,6 +3,12 @@
 Study AI turns a recorded class into organized study material. Record a lecture in your browser and the app transcribes it, writes a summary with key points, extracts assignments and deadlines (with calendar export), and lets you ask questions about the lecture and your uploaded notes. It can also compare the lecture's main topics against online sources.
 
 **Built with:** Python, FastAPI, Whisper speech-to-text, a large language model API, and a lightweight JavaScript frontend served by the same server.
+## Screenshot
+<img width="1912" height="980" alt="Screenshot 2026-12-03 201212" src="https://github.com/user-attachments/assets/425dbced-8514-41b7-acca-8b2f025e66cf" />
+<img width="1917" height="938" alt="Screenshot 2026-12-03 201237" src="https://github.com/user-attachments/assets/0fd07fea-1177-404c-b993-d51429c37e4d" />
+<img width="1916" height="946" alt="Screenshot 2026-12-03 201329" src="https://github.com/user-attachments/assets/f28ef96a-8f51-4b48-8c32-9cafa6a73652" />
+<img width="1917" height="1027" alt="Screenshot 2026-12-03 201356" src="https://github.com/user-attachments/assets/b312c14b-f2b2-42e0-bc91-230cfdba7023" />
+
 
 ## Features
 
@@ -127,7 +133,6 @@ Never commit your API key. Keep it in `backend/.env`, which is listed in `.gitig
 ## Authors
 
 - Koushik ([@koushikcyber01](https://github.com/koushikcyber01))
-- *Add your friend's name and GitHub link here*
 
 ## License
 
