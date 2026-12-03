@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study AI</title>
+<link rel="stylesheet" href="style.css">
+<div class="login" id="login" hidden>
+  <form id="loginform">
+    <h1>Study AI</h1>
+    <label for="name">Your name</label>
+    <input id="name" required maxlength="40" autocomplete="name">
+    <label for="email">Email</label>
+    <input id="email" type="email" required autocomplete="email">
+    <button type="submit">Log in</button>
+  </form>
+</div>
+<div class="app" id="app" hidden>
+  <aside>
+    <h1>Study AI</h1>
+    <button id="record" aria-pressed="false">● Record class</button>
+    <button id="mytasks">✓ My tasks</button>
+    <h2 id="heading">My classes</h2>
+    <div id="list"></div>
+    <div class="user"><div><strong id="username"></strong><small id="useremail"></small></div><button id="logout">Log out</button></div>
+  </aside>
+  <main>
+    <header><button id="menu" aria-label="Show or hide classes">☰</button><strong id="title"></strong><button id="share">Copy summary</button></header>
+    <nav id="tabs"></nav>
+    <div id="msgs"><div class="col" id="col" aria-live="polite"></div></div>
+    <footer class="col">
+      <form id="form"><textarea id="input" rows="1" placeholder="Ask about this class, e.g. unit 3" aria-label="Question"></textarea><button type="submit">Ask</button></form>
+      <p id="status"></p>
+    </footer>
+  </main>
+</div>
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script src="app.js"></script>

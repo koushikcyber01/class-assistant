@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+openai>=1.30
+requests
+# optional, only if you want local (offline-server) transcription instead of the Groq API:
+# faster-whisper
+pypdf

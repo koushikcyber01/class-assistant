@@ -1,0 +1,63 @@
+/* Layout: sidebar of classes | header, tabs, content, question box */
+:root{--bg:#fff;--side:#f3f5f7;--fg:#18212b;--muted:#66727f;--line:#dde2e8;--accent:#2563eb;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b21;--side:#1f242c;--fg:#e8edf3;--muted:#98a3b0;--line:#323a45;--accent:#6ea0ff;--on:#0d1420;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171b21;--side:#1f242c;--fg:#e8edf3;--muted:#98a3b0;--line:#323a45;--accent:#6ea0ff;--on:#0d1420;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit}
+button{background:none;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left}
+button:hover{background:var(--line)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.app{display:flex;height:100%}
+aside{width:260px;flex:none;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;padding:12px}
+aside h1{font-size:20px;margin:0 12px 12px}
+aside h2{font-size:12px;color:var(--muted);margin:20px 12px 6px}
+#list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:2px;min-height:0}
+#list button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none}
+#list button[aria-current]{background:var(--line)}
+.user{border-top:1px solid var(--line);padding:10px 12px 0}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line)}
+#title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu{display:none}
+#msgs{flex:1;overflow-y:auto;padding:24px 16px}
+.col{max-width:720px;margin:0 auto;width:100%}
+.msg{margin-bottom:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{background:var(--side);border-radius:14px;padding:10px 14px;width:fit-content;max-width:85%;margin-left:auto}
+nav{display:flex;gap:4px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button[aria-selected=true]{background:var(--line);font-weight:600}
+h3{font-size:15px;margin:0 0 6px}
+section{margin-bottom:24px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent)}
+small{color:var(--muted)}
+#paste{display:block;width:100%;flex:none;resize:vertical;border:1px solid var(--line);border-radius:8px;margin:8px 0}
+details{min-width:0;flex:1}
+.outline{border:1px solid var(--line)}
+#record{border:1px solid var(--line);text-align:center}
+#record[aria-pressed=true]{border-color:#d33;color:#d33}
+input[type=file]{max-width:100%}
+footer{padding:0 16px 10px}
+form{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line);background:var(--side);border-radius:16px;padding:8px}
+textarea{flex:1;min-width:0;resize:none;border:0;background:none;padding:8px}
+form button[type=submit]{background:var(--accent);color:var(--on)}
+footer p{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 0}
+@media (max-width:700px){#menu{display:block}aside{display:none}.open aside{display:flex;width:220px}}
+small{display:block}
+.row small{display:inline}
+section small{margin-top:8px}
+
+[hidden]{display:none!important}
+input:not([type=file]){font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+#mytasks[aria-current]{background:var(--line)}
+.user{display:flex;align-items:center;gap:8px}
+.user div{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actions{display:flex;align-items:center;gap:12px}
+form.taskform{flex-wrap:wrap;border:0;background:none;padding:10px 0;border-radius:0}
+.taskform #task-title{flex:1 1 200px}
+form.taskform button[type=submit],.taskform button{background:none;color:var(--fg)}
+.login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
+.login form{flex-direction:column;align-items:stretch;width:100%;max-width:340px;padding:24px}
+.login h1{margin:0 0 8px;font-size:22px}
+.login button[type=submit]{text-align:center;margin-top:8px}
